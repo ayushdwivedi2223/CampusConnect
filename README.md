@@ -12,66 +12,277 @@ http://ServiceHub-ALB-180870333.ap-south-1.elb.amazonaws.com
 **Hosting:** AWS EC2 + Application Load Balancer  
 **Database:** MongoDB Atlas
 
+# CampusConnect 🎓
 
-# CampusConnect
+### Find your people. Build something real.
 
-A beginner-friendly full-stack student collaboration platform MVP.
+\<p align="center">   \<img src="frontend/public/campusconnect-logo.webp" alt="CampusConnect Logo" width="120"/> \</p>
 
-## Included features
-- Student registration/login (JWT + bcrypt password hashing)
-- Student profile and skills
-- Create, browse, search and delete projects
-- Send join requests and accept/reject requests as project owner
-- Bookmark/unbookmark projects
-- Responsive React interface
-- MongoDB database using Mongoose models
+\<p align="center">   A student-focused digital platform designed to bring campus communities closer through connection, collaboration, and communication. \</p>
 
-## Requirements
-- Node.js 18+
-- MongoDB Atlas account (cloud database) or local MongoDB
-- Git (recommended)
+\<p align="center">   \<a href="[https://campus-connect-one-sigma.vercel.app/](https://campus-connect-one-sigma.vercel.app/)">     \<img src="[https://img.shields.io/badge/Live%20Website-Visit%20CampusConnect-2563EB?style=for-the-badge](https://img.shields.io/badge/Live%20Website-Visit%20CampusConnect-2563EB?style=for-the-badge)" alt="Live Website"/>   \</a>   \<a href="[https://campusconnect-backend-js0y.onrender.com](https://campusconnect-backend-js0y.onrender.com)">     \<img src="[https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge)" alt="Backend"/>   \</a> \</p>
 
-## 1. Create MongoDB database
-Create a free MongoDB Atlas cluster, create a database user, allow your development IP address in Network Access, and copy the Node.js connection string. Replace its username, password and cluster details. The database name in the URI should be `campusconnect`.
+---
 
-## 2. Start the backend
-Open a terminal in `backend`:
+## 🌐 Live Demo
+
+**Experience CampusConnect here:**
+
+### [🚀 Visit CampusConnect](https://campus-connect-one-sigma.vercel.app/)
+
+---
+
+## 📖 About the Project
+
+CampusConnect is a web-based platform built to create a connected digital environment for students.
+
+The project aims to make campus interactions easier by providing a centralized platform where students can connect, communicate, and collaborate.
+
+Our goal is to build a digital campus community that makes student engagement more accessible and meaningful.
+
+---
+
+## ✨ Key Highlights
+
+- 🎓 Student-focused digital platform.
+- 🌐 Accessible through a web browser.
+- 🔗 Dedicated frontend and backend architecture.
+- 🗄️ MongoDB database integration.
+- 🔐 Backend API integration.
+- ☁️ Cloud-based deployment.
+- 📱 Designed for an accessible user experience.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology    | Purpose                        |
+| ------------- | ------------------------------ |
+| React.js      | Frontend development           |
+| Vite          | Frontend build tool            |
+| HTML5         | Web structure                  |
+| CSS3          | Styling and responsive design  |
+| JavaScript    | Application functionality      |
+| Node.js       | Backend runtime                |
+| MongoDB Atlas | Cloud database                 |
+| REST API      | Frontend-backend communication |
+| Git & GitHub  | Version control                |
+| Vercel        | Frontend deployment            |
+| Render        | Backend deployment             |
+
+---
+
+## 🏗️ Project Architecture
+
+CampusConnect follows a separate frontend and backend architecture.
+
+```text
+                 CAMPUSCONNECT
+                       |
+          +------------+------------+
+          |                         |
+       FRONTEND                  BACKEND
+          |                         |
+      React.js                  Node.js
+          |                         |
+        Vite                    REST APIs
+          |                         |
+       Vercel                       |
+                                    |
+                              MongoDB Atlas
+                                    |
+                               Render
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+CampusConnect/
+│
+├── backend/
+│   ├── package.json
+│   ├── server.js
+│   └── ...
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   └── ...
+│
+├── DEPLOYMENT.md
+├── README.md
+└── .gitignore
+```
+
+*Note: The structure above illustrates the main project folders. Actual files may vary.*
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these instructions to run CampusConnect locally.
+
+### 1. Clone the Repository
 
 ```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd CampusConnect
+```
+
+### 3. Setup Backend
+
+```bash
+cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` (Windows PowerShell: `Copy-Item .env.example .env`) and set `MONGODB_URI` and a long random `JWT_SECRET`. Never share or commit `.env`.
+Create a `.env` file inside the backend folder.
+
+Add the required environment variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=5000
+```
+
+Start the backend:
+
+```bash
+npm start
+```
+
+### 4. Setup Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside the frontend folder:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Backend runs at `http://localhost:5000`. Test `http://localhost:5000/api/health`.
+Your local application should now be accessible through the URL displayed by Vite, usually:
 
-## 3. Start the frontend
-Open another terminal in `frontend`:
-
-```bash
-npm install
+```text
+http://localhost:5173
 ```
 
-Create `.env` from `.env.example` (PowerShell: `Copy-Item .env.example .env`) and keep `VITE_API_URL=http://localhost:5000/api`. Then run:
+---
 
-```bash
-npm run dev
-```
+## ☁️ Deployment
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+CampusConnect is deployed using cloud hosting services.
 
-## 4. First use
-Register two student accounts. With the first account, create a project. Sign in with the second account and send a join request. Sign back in as the project owner and accept the request.
+| Component   | Platform      | Status       |
+| ----------- | ------------- | ------------ |
+| Frontend    | Vercel        | Deployed     |
+| Backend     | Render        | Deployed     |
+| Database    | MongoDB Atlas | Cloud Hosted |
+| Source Code | GitHub        | Available    |
 
-## Notes
-This is a functional MVP, not a production-hardened service. Before public launch, add email verification, password reset, rate limiting, stronger validation, moderation/reporting, automated tests, backups and monitoring. MongoDB collections are created automatically when the first documents are saved.
+### Live Deployment Links
 
-## Deployment overview
-- Frontend: deploy `frontend` to Vercel; set `VITE_API_URL` to deployed backend URL plus `/api`.
-- Backend: deploy `backend` to Render; set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` and `PORT`.
-- Database: MongoDB Atlas. In Atlas Network Access, configure access appropriately; avoid broad public access for production.
-- Set backend `CLIENT_URL` to the exact deployed frontend origin.
+- **Website:** [https://campus-connect-one-sigma.vercel.app/](https://campus-connect-one-sigma.vercel.app/)
+- **Backend:** [https://campusconnect-backend-js0y.onrender.com](https://campusconnect-backend-js0y.onrender.com)
+
+---
+
+## 🔒 Environment Variables
+
+For security reasons, sensitive credentials should never be committed to GitHub.
+
+Keep the following files private:
+
+- `.env`
+- Database credentials
+- JWT secrets
+- API keys
+
+Use environment variables provided by your hosting platforms for production deployments.
+
+---
+
+## 🎯 Project Objectives
+
+1. Create a centralized digital platform for campus communities.
+2. Improve student connectivity and engagement.
+3. Develop practical full-stack development skills.
+4. Implement frontend-backend communication.
+5. Understand database integration and cloud deployment.
+6. Build a scalable foundation for future improvements.
+
+---
+
+## 🚀 Future Improvements
+
+Potential future enhancements include:
+
+- Real-time student communication.
+- Advanced student profiles.
+- Community and group features.
+- Event discovery and management.
+- Improved notifications.
+- Mobile application support.
+- Enhanced security and authentication.
+
+---
+
+## 👨‍💻 Developer
+
+**Ayush Dwivedi**
+
+B.Tech Computer Science & Engineering
+
+- GitHub: [@ayushdwivedi2223](https://github.com/ayushdwivedi2223)
+- Project: [CampusConnect](https://campus-connect-one-sigma.vercel.app/)
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and feedback are welcome.
+
+If you would like to contribute:
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Submit a Pull Request.
+
+---
+
+## ⭐ Support
+
+If you find CampusConnect interesting, consider giving this repository a ⭐ on GitHub.
+
+Your support and feedback are appreciated!
+
+---
+
+\<p align="center">
+&#x20; \<b>CampusConnect — Find your people. Build something real. 💙\</b>
+\</p>
+
+
